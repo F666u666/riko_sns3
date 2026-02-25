@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNSコンセプト設計書｜Final v4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#F5F3F0;--card:#FFFFFF;--dark:#3B3B4F;--dark2:#4A4A5E;--text:#3A3A3A;--text2:#5A5A5A;--text3:#8A8A8A;--border:#E0DDD8;--s1:#A67C8B;--s1bg:#F2EBEE;--s2:#7A9CA8;--s2bg:#EBF0F2;--s3:#8CA67A;--s3bg:#EEF2EB;--s4:#B89E6A;--s4bg:#F2EFEB;--s5:#8B7FA0;--s5bg:#EFEBF2;--s6:#A08B7A;--s6bg:#F2EEEB;--s7:#7A8CA0;--s7bg:#EBF0F5;--warn:#B87070;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.9;font-size:16px;-webkit-font-smoothing:antialiased;}
+.header{background:linear-gradient(135deg,var(--dark),var(--dark2));padding:52px 32px 44px;position:relative;overflow:hidden;}
+.header::after{content:'';position:absolute;top:-40%;right:-15%;width:500px;height:500px;background:radial-gradient(circle,rgba(166,124,139,.2),transparent 70%);border-radius:50%;}
+.hi{max-width:960px;margin:0 auto;position:relative;z-index:1;}
+.hl{font-size:12px;letter-spacing:5px;color:rgba(255,255,255,.4);text-transform:uppercase;margin-bottom:14px;font-weight:500;}
+.header h1{font-family:'Zen Kaku Gothic New',sans-serif;font-size:34px;font-weight:900;color:#FFF;line-height:1.3;margin-bottom:12px;}
+.hs{font-size:16px;color:rgba(255,255,255,.55);line-height:1.8;}
+.ht{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;}
+.ht span{font-size:13px;padding:6px 16px;border-radius:22px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.1);font-weight:500;}
+.ct{max-width:960px;margin:0 auto;padding:0 24px 100px;}
+.sc{margin-top:56px;}
+.sl{font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:6px;}
+.st{font-family:'Zen Kaku Gothic New',sans-serif;font-size:24px;font-weight:900;color:var(--dark);margin-bottom:8px;}
+.sln{width:44px;height:3px;border-radius:2px;margin-bottom:28px;}
+.cd{background:var(--card);border-radius:16px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.03);overflow:hidden;margin-bottom:18px;}
+.cb{padding:26px 30px;}
+.cl{font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:10px;}
+.cx{font-size:16px;line-height:2;color:var(--text2);}
+.fm{background:linear-gradient(135deg,var(--dark),var(--dark2));border-radius:16px;padding:36px;margin-bottom:18px;position:relative;overflow:hidden;}
+.fm::after{content:'';position:absolute;bottom:-30%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(184,158,106,.18),transparent 70%);border-radius:50%;}
+.fml{font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:20px;position:relative;z-index:1;}
+.fp{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px;position:relative;z-index:1;}
+.fi{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;margin-top:3px;color:#FFF;}
+.fpl{font-size:13px;font-weight:600;color:rgba(255,255,255,.45);margin-bottom:2px;}
+.fpt{font-size:16px;color:#FFF;line-height:1.8;}
+.fx{color:var(--s4);font-size:20px;font-weight:800;margin-left:48px;margin-bottom:18px;position:relative;z-index:1;}
+.dc{border-left:4px solid;padding:24px 28px;background:var(--card);border-radius:0 16px 16px 0;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:14px;}
+.dn{font-size:12px;font-weight:800;margin-bottom:4px;}
+.dt{font-size:18px;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.dd{font-size:16px;line-height:2;color:var(--text2);}
+.wc{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:20px 28px;margin-bottom:12px;display:flex;align-items:flex-start;gap:16px;}
+.wr{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#FFF;flex-shrink:0;}
+.wb{flex:1;}.wn{font-size:17px;font-weight:700;color:var(--dark);margin-bottom:4px;}.wd{font-size:15px;line-height:1.9;color:var(--text2);}
+.tc{background:var(--card);border-radius:16px;border:1px solid var(--border);overflow:hidden;margin-bottom:18px;}
+.th{padding:18px 28px;display:flex;align-items:center;gap:14px;}
+.tb{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#FFF;flex-shrink:0;}
+.tn{font-size:18px;font-weight:700;color:var(--dark);}
+.ty{padding:0 28px 24px;}.td{font-size:16px;line-height:2;color:var(--text2);margin-bottom:16px;}
+.tf{background:var(--bg);border-radius:12px;padding:16px 20px;font-size:15px;color:var(--text2);line-height:1.8;}
+.tf strong{font-weight:700;}
+.ph{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:26px 30px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.pgl{font-size:14px;color:var(--text3);margin-bottom:2px;}
+.pg{font-size:20px;font-weight:800;color:var(--dark);}
+.pp{font-size:14px;padding:8px 20px;border-radius:22px;font-weight:600;}
+.cc{background:var(--card);border-radius:16px;border:1px solid var(--border);overflow:hidden;margin-bottom:16px;border-left:5px solid;}
+.ctp{display:flex;align-items:center;justify-content:space-between;padding:20px 28px 0;flex-wrap:wrap;gap:10px;}
+.ctl{display:flex;align-items:center;gap:14px;}
+.cbd{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#FFF;flex-shrink:0;}
+.cn{font-size:18px;font-weight:700;color:var(--dark);}
+.ctg{display:flex;gap:8px;flex-wrap:wrap;}
+.ctg span{font-size:13px;padding:4px 14px;border-radius:22px;font-weight:500;}
+.cby{padding:14px 28px 24px 76px;}
+.cdsc{font-size:16px;line-height:2;color:var(--text2);margin-bottom:12px;}
+.cel{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
+.ce{font-size:15px;line-height:1.8;color:var(--text2);padding-left:16px;position:relative;margin-bottom:4px;}
+.ce::before{content:'>';position:absolute;left:0;font-weight:800;}
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;border:1px solid var(--border);margin-bottom:18px;}
+th{padding:16px 20px;text-align:left;font-size:14px;font-weight:700;color:#FFF;letter-spacing:.5px;}
+td{padding:16px 20px;font-size:16px;border-top:1px solid var(--border);color:var(--text2);}
+tr:nth-child(even) td{background:#FAFAF8;}
+.nm{font-weight:700;color:var(--dark);font-size:18px;}
+.tt{font-weight:800;color:var(--dark);font-size:18px;}
+.rv{font-weight:800;color:var(--s1);font-size:18px;}
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
+.pc{border-radius:16px;border:1px solid var(--border);overflow:hidden;background:var(--card);}
+.pch{padding:20px 24px;font-size:17px;font-weight:700;color:#FFF;}
+.pcb{padding:20px 24px;}
+.pr{display:flex;justify-content:space-between;font-size:15px;padding:8px 0;border-bottom:1px solid var(--border);color:var(--text2);}
+.pr:last-child{border-bottom:none;}
+.pv{font-weight:700;color:var(--dark);text-align:right;}
+.sr{display:flex;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+.ss{flex:1;min-width:200px;border-radius:16px;border:1px solid var(--border);overflow:hidden;background:var(--card);}
+.ssh{padding:16px 20px;font-size:14px;font-weight:700;color:#FFF;text-align:center;}
+.ssb{padding:20px;}
+.ssp{font-size:22px;font-weight:800;color:var(--dark);text-align:center;margin-bottom:8px;}
+.sss{font-size:14px;color:var(--text3);text-align:center;margin-bottom:12px;}
+.ssi{font-size:15px;line-height:1.9;color:var(--text2);padding-left:16px;position:relative;margin-bottom:2px;}
+.ssi::before{content:'>';position:absolute;left:0;font-weight:800;}
+.mc{background:var(--card);border-radius:16px;border:1px solid var(--border);overflow:hidden;margin-bottom:18px;}
+.mh{padding:20px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.mn{font-size:18px;font-weight:700;color:#FFF;}
+.mp{font-size:13px;padding:5px 16px;border-radius:22px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);}
+.mb{padding:24px 28px;}
+.mi{font-size:16px;line-height:2;color:var(--text);padding-left:20px;position:relative;margin-bottom:6px;font-weight:600;}
+.mi::before{content:'>';position:absolute;left:0;font-weight:800;}
+.md{font-size:15px;color:var(--text2);padding-left:20px;margin-bottom:16px;line-height:1.9;}
+.tl{background:linear-gradient(135deg,var(--dark),var(--dark2));border-radius:16px;padding:36px;margin-top:36px;position:relative;overflow:hidden;}
+.tl::after{content:'';position:absolute;top:-40%;left:-15%;width:400px;height:400px;background:radial-gradient(circle,rgba(184,158,106,.1),transparent 70%);border-radius:50%;}
+.tlt{font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:28px;position:relative;z-index:1;}
+.tls{display:flex;gap:22px;align-items:flex-start;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);position:relative;z-index:1;}
+.tls:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0;}
+.tlm{min-width:100px;font-size:14px;color:rgba(255,255,255,.38);padding-top:4px;font-weight:500;}
+.tld{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:8px;}
+.tlc{flex:1;}
+.tlst{font-size:18px;font-weight:700;color:#FFF;margin-bottom:8px;}
+.tlsd{font-size:16px;line-height:2;color:rgba(255,255,255,.55);}
+.rc{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:24px 28px;margin-bottom:14px;}
+.rt{font-size:17px;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.rt span{margin-right:8px;}
+.rdsc{font-size:16px;line-height:2;color:var(--text2);margin-bottom:10px;}
+.rsl{font-size:16px;line-height:2;padding-left:22px;position:relative;}
+.rsl::before{content:'→';position:absolute;left:0;font-weight:700;}
+.lbl{font-size:13px;letter-spacing:2px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:14px;}
+.nb{background:var(--bg);border-radius:12px;padding:16px 20px;font-size:14px;color:var(--text3);line-height:1.8;margin-bottom:28px;}
+@media(max-width:700px){
+  .header{padding:36px 16px;}
+  .header h1{font-size:24px;}
+  .ct{padding:0 14px 60px;}
+  .cb,.cby,.mb,.pcb,.ssb{padding:18px 16px;}
+  .cby{padding-left:16px;}
+  .fm,.tl{padding:20px 16px;}
+  .tls{flex-direction:column;gap:10px;}
+  .tlm{min-width:auto;}
+  .pg2,.sr{flex-direction:column;}
+  .ss{min-width:100%;}
+  .ctp{flex-direction:column;align-items:flex-start;}
+  .wc{flex-direction:column;gap:10px;}
+  .ph{flex-direction:column;align-items:flex-start;}
+  .mh{flex-direction:column;align-items:flex-start;}
+  .dc{padding:18px 16px;}
+  .rc{padding:18px 16px;}
+  /* テーブルスマホ対応 */
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;font-size:14px;}
+  th,td{padding:12px 14px;font-size:14px;min-width:100px;}
+  .nm{font-size:16px;}
+  .tt,.rv{font-size:16px;}
+  /* 収益シミュのテーブル（2列）はスマホでも見やすい */
+  table:has(td:nth-child(2):last-child){white-space:normal;}
+  /* フォロワー推移テーブルの4列目を折り返し可に */
+  td:last-child{white-space:normal;min-width:140px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header"><div class="hi">
+  <div class="hl">SNS Concept Design — Final v4</div>
+  <h1>韓国Vloggerの映像を言語化し、<br>再現可能なセンスに変換する。</h1>
+  <div class="hs">韓国Vloggerの映像が「なぜおしゃれに見えるか」を分析→言語化→CapCutで再現。HSPで動画がダサかった私が変わっていく過程を全公開</div>
+  <div class="ht"><span>Instagram リール中心</span><span>ゼロスタート</span><span>CapCut</span><span>韓国語TOPIK6級</span><span>Vlogカメラ</span><span>週3〜4本投稿</span></div>
+</div></div>
+
+<div class="ct">
+
+<!-- 1. CONCEPT -->
+<div class="sc"><div class="sl" style="color:var(--s1);">Section 01</div><div class="st">コンセプト</div><div class="sln" style="background:var(--s1);"></div>
+<div class="cd"><div class="cb"><div class="cl" style="color:var(--s1);">アカウントの核</div><div class="cx">韓国の人気Vloggerの映像を取り上げ「なぜおしゃれに見えるのか」を3〜5ポイントで分析・言語化し、CapCutで再現して届けるアカウント。韓国には「編集テクニックを教える」特化アカウントが存在しない。韓国人すらやっていない「自国映像の分析・言語化」を、韓国語TOPIK6級の日本人がやる——日本にも韓国にもない唯一のポジション。「動画編集を教える人」ではなく「おしゃれな映像を見つけてきて、なぜおしゃれかを解体して見せてくれる女の子」。見てたら自然に映像センスが上がる場所。</div></div></div>
+<div class="cd"><div class="cb"><div class="cl" style="color:var(--s1);">v3→v4 修正の根拠</div><div class="cx">市場調査の結果、韓国のインスタ・TikTokに「動画編集テクニックを教える」特化アカウントがほぼ存在しないことが判明。海外（英語圏）には大量にある一方、韓国にはない。つまり「韓国の編集テクニック情報を翻訳して持ってくる」という旧コンセプトはソースが存在しない。代わりに、韓国には「おしゃれな映像を出しているVlogger」が大量にいるため、「完成品の映像を分析→言語化→CapCutで再現」に修正。翻訳者ではなくアナリスト兼キュレーターへ。</div></div></div>
+<div class="cd"><div class="cb"><div class="cl" style="color:var(--s1);">トーン＆空気感</div><div class="cx">ガチの動画編集系アカウントではない。一般の女の子がVlogとか映えてる撮り方を紹介してるよ、というラフな雰囲気。「教える」のではなく「見つけてきたから一緒にやってみよう」のスタンス。HSPは動画の目的に応じて出し方を調整——本音トーク系では前面に、テクニック系では背景に。顔出しあり。</div></div></div>
+<div class="fm"><div class="fml" style="color:var(--s4);">コンセプト方程式</div>
+<div class="fp"><div class="fi" style="background:var(--s1);">1</div><div><div class="fpl">コンプレックス</div><div class="fpt">HSPで繊細なのに動画がダサかった私が</div></div></div>
+<div class="fx">×</div>
+<div class="fp"><div class="fi" style="background:var(--s2);">2</div><div><div class="fpl">HARM: Ambition</div><div class="fpt">「映える動画を作りたい」「SNSを伸ばしたい」女の子の悩みを解決</div></div></div>
+<div class="fx">×</div>
+<div class="fp"><div class="fi" style="background:var(--s3);">3</div><div><div class="fpl">変化していく姿</div><div class="fpt">韓国Vloggerの映像を分析・解体しながら、CapCutで再現して一緒に変わっていく過程</div></div></div>
+</div></div>
+
+<!-- 2. WEAPONS -->
+<div class="sc"><div class="sl" style="color:var(--s2);">Section 02</div><div class="st">武器の優先順位</div><div class="sln" style="background:var(--s2);"></div>
+<div class="wc"><div class="wr" style="background:var(--s1);">1</div><div class="wb"><div class="wn">韓国語力（情報ソースの差別化）</div><div class="wd">TOPIK6級で韓国のVloggerの映像を原語で大量に浴びられる。韓国に「編集テクニック解説アカウント」が存在しないため、完成品の映像から自分で分析・言語化する必要がある——この分析を原語で行えるのがこのアカウントだけの強み。</div></div></div>
+<div class="wc"><div class="wr" style="background:var(--s2);">2</div><div class="wb"><div class="wn">声（声優系ナレーション）</div><div class="wd">心地よい声でリールの視聴維持率を上げる。「あの声の子」として記憶に残る。</div></div></div>
+<div class="wc"><div class="wr" style="background:var(--s3);">3</div><div class="wb"><div class="wn">HSPの感性（繊細な映像センス）</div><div class="wd">細部へのこだわり、色彩感覚。動画の目的に応じてHSPの出し方を調整。</div></div></div>
+<div class="wc"><div class="wr" style="background:var(--s4);">4</div><div class="wb"><div class="wn">等身大感（初心者から一緒に成長）</div><div class="wd">「教える人」ではなく「見つけてきた子」として同じ目線。</div></div></div>
+<div class="wc"><div class="wr" style="background:var(--s5);">5</div><div class="wb"><div class="wn">保護猫のいる日常（まったり感）</div><div class="wd">保護猫3匹が映り込む日常。ファン化装置。</div></div></div>
+</div>
+
+<!-- 3. DIFFERENTIATION -->
+<div class="sc"><div class="sl" style="color:var(--s3);">Section 03</div><div class="st">差別化戦略</div><div class="sln" style="background:var(--s3);"></div>
+<div class="cd"><div class="cb"><div class="cl" style="color:var(--warn);">核心：「動画編集アカウント」として戦わない</div><div class="cx">競合は「勉強しに行く場所」。このアカウントは「見てたら自然に映像センスが上がる場所」。韓国に編集テクニック解説アカウントが存在しないという市場の空白を逆手に取り、韓国人すらやっていない「映像の分析・言語化」を日本人がやる。韓国語力で映像を見つけ、分析力で解体し、声で届ける。この3つが重なるアカウントは日本にも韓国にも存在しない。</div></div></div>
+<div class="dc" style="border-left-color:var(--s1);"><div class="dn" style="color:var(--s1);">LAYER 01</div><div class="dt">「見つけてくる子」かつ「解体して見せてくれる子」</div><div class="dd">教える系でもキュレーターでもなく、アナリスト兼キュレーター。韓国のおしゃれ映像を「なぜおしゃれか」に分解して、再現可能な形で渡す。</div></div>
+<div class="dc" style="border-left-color:var(--s2);"><div class="dn" style="color:var(--s2);">LAYER 02</div><div class="dt">韓国語6級で現地Vloggerの映像を原語で浴びる</div><div class="dd">韓国に「編集テクニック解説」は存在しないが「おしゃれな映像を出すVlogger」は大量にいる。その映像を原語で日常的に浴びて分析できるのは、日本人で韓国語が使えるこのアカウントだけ。</div></div>
+<div class="dc" style="border-left-color:var(--s3);"><div class="dn" style="color:var(--s3);">LAYER 03</div><div class="dt">女の子向け×趣味〜SNS運用×CapCut限定</div><div class="dd">既存の「男性・プロ志向・Premiere Pro」とは完全に別ターゲット。</div></div>
+<div class="dc" style="border-left-color:var(--s4);"><div class="dn" style="color:var(--s4);">LAYER 04</div><div class="dt">声優系の声×ラフな空気感×まったり日常</div><div class="dd">コピーされても空気感は真似できない。情報で集客→人で定着。</div></div>
+</div>
+
+<!-- 4. TARGET -->
+<div class="sc"><div class="sl" style="color:var(--s4);">Section 04</div><div class="st">ターゲットペルソナ（3層）</div><div class="sln" style="background:var(--s4);"></div>
+<div class="tc"><div class="th" style="background:var(--s1bg);"><div class="tb" style="background:var(--s1);">1</div><div class="tn">Vlog初心者女子</div></div><div class="ty"><div class="td">20〜28歳。カフェや旅行をおしゃれに撮りたいけどやり方がわからない。韓国Vloggerの映像が好き。</div><div class="tf"><strong style="color:var(--s1);">流入：</strong>「韓国風Vlog CapCut」で検索→編集テクニック投稿→フォロー→撮り方も学ぶ→ファン化</div></div></div>
+<div class="tc"><div class="th" style="background:var(--s2bg);"><div class="tb" style="background:var(--s2);">2</div><div class="tn">撮ってるけど映えない女子</div></div><div class="ty"><div class="td">撮影はしてるがダサい。アングル・光・構図がわからない。編集以前に撮り方で躓いている。</div><div class="tf"><strong style="color:var(--s2);">流入：</strong>「カフェ 撮り方 おしゃれ」で検索→撮り方投稿→フォロー→編集も学ぶ→ファン化</div></div></div>
+<div class="tc"><div class="th" style="background:var(--s3bg);"><div class="tb" style="background:var(--s3);">3</div><div class="tn">SNSを伸ばしたい女子</div></div><div class="ty"><div class="td">リールの再生数を伸ばしたい。編集スキルをSNS運用の武器にしたい。</div><div class="tf"><strong style="color:var(--s3);">流入：</strong>「リール 伸ばし方」で検索→SNS運用投稿→フォロー→映像力アップ→ファン化</div></div></div>
+</div>
+
+<!-- 5. GROWTH PHASE -->
+<div class="sc"><div class="sl" style="color:var(--s5);">Section 05</div><div class="st">フェーズ1｜伸ばす（0〜6ヶ月）</div><div class="sln" style="background:var(--s5);"></div>
+<div class="ph"><div><div class="pgl">フェーズ目標</div><div class="pg">3ヶ月で1万人・6ヶ月で2万人</div></div><div class="pp" style="background:var(--s5bg);color:var(--s5);">0〜6ヶ月</div></div>
+
+<div class="lbl">フォロワー推移（週3〜4本 / 月12〜16本）</div>
+<table>
+<tr><th style="background:var(--dark2);">期間</th><th style="background:var(--dark2);">フォロワー</th><th style="background:var(--dark2);">月間リーチ</th><th style="background:var(--dark2);">やること</th></tr>
+<tr><td>1ヶ月目</td><td class="nm">1,000〜2,000</td><td>10万〜30万</td><td>韓国映像解体・撮り方・ビフォーアフターを量産</td></tr>
+<tr><td>2ヶ月目</td><td class="nm">3,000〜5,000</td><td>30万〜80万</td><td>バズ投稿の型を見つけて再現。上達記録で人として認知</td></tr>
+<tr><td>3ヶ月目</td><td class="nm">8,000〜12,000</td><td>80万〜150万</td><td>1万人突破。note販売準備。リールの伸ばし方投稿を追加</td></tr>
+<tr><td>4ヶ月目</td><td class="nm">12,000〜18,000</td><td>120万〜200万</td><td>note販売開始（単品2,980〜3,980円）。ストーリーズで導線</td></tr>
+<tr><td>5ヶ月目</td><td class="nm">15,000〜22,000</td><td>150万〜250万</td><td>noteセット・サブスク開始。49,800円パッケージ準備</td></tr>
+<tr><td>6ヶ月目</td><td class="nm">20,000〜28,000</td><td>200万〜350万</td><td>動画編集パッケージ49,800円リリース。PR案件スタート</td></tr>
+</table>
+<div class="nb">※月12〜16本で1ヶ月1,000人は堅い。1,000人超えると発見タブ・リール推奨で加速度的に伸びる。ビフォーアフター系バズが1本当たれば一気に上振れ。</div>
+
+<div class="lbl">投稿カテゴリ（週3〜4本）</div>
+<div class="cc" style="border-left-color:var(--s1);"><div class="ctp"><div class="ctl"><div class="cbd" style="background:var(--s1);">A</div><div class="cn">韓国Vloggerの映像解体</div></div><div class="ctg"><span style="background:var(--bg);color:var(--text3);">週1本</span><span style="background:var(--s1bg);color:var(--s1);">メインコンテンツ・全層向け</span></div></div><div class="cby"><div class="cdsc">韓国の人気Vloggerの映像を取り上げ「なぜおしゃれに見えるか」を3〜5ポイントで分析。色味・カット割り・テロップ・BGM・構図を言語化し、CapCutでの再現方法をセットで紹介。「見つけてきたから、なぜおしゃれか一緒に見てみよう」のトーン。</div><div class="cel">リール構成（30〜60秒）</div><div class="ce" style="color:var(--s1);">冒頭3秒：韓国Vloggerのおしゃれ映像（キャッチ）</div><div class="ce" style="color:var(--s1);">「なんでこんなおしゃれに見えるか、分解してみた」（ナレーション）</div><div class="ce" style="color:var(--s1);">ポイント①②③を比較画像＋解説で（分析パート）</div><div class="ce" style="color:var(--s1);">CapCutで再現した映像を見せる（再現パート）</div><div class="cel" style="margin-top:10px;">投稿例</div><div class="ce" style="color:var(--s1);">「このカフェVlog、なんでこんなおしゃれ？分解してみた」</div><div class="ce" style="color:var(--s1);">「韓国Vloggerの色味、CapCutで再現したら別世界だった」</div></div></div>
+
+<div class="cc" style="border-left-color:var(--s2);"><div class="ctp"><div class="ctl"><div class="cbd" style="background:var(--s2);">B</div><div class="cn">映える撮り方</div></div><div class="ctg"><span style="background:var(--bg);color:var(--text3);">週1本</span><span style="background:var(--s2bg);color:var(--s2);">映えない女子向け</span></div></div><div class="cby"><div class="cdsc">撮影に特化。カフェ・旅行・日常の映えるアングル、光の使い方をラフに紹介。</div><div class="cel">投稿例</div><div class="ce" style="color:var(--s2);">「カフェで映える3つのアングル、韓国Vloggerはこう撮ってた」</div><div class="ce" style="color:var(--s2);">「手ブレしない歩き撮り、これだけ意識したら変わった」</div></div></div>
+
+<div class="cc" style="border-left-color:var(--s4);"><div class="ctp"><div class="ctl"><div class="cbd" style="background:var(--s4);">C</div><div class="cn">ビフォーアフター</div></div><div class="ctg"><span style="background:var(--bg);color:var(--text3);">週1本</span><span style="background:var(--s4bg);color:var(--s4);">全員向け・バズ起爆剤</span></div></div><div class="cby"><div class="cdsc">「撮りっぱなし→撮り方改善→編集後」の3段階リール。視覚インパクト最強。</div><div class="cel">投稿例</div><div class="ce" style="color:var(--s4);">「同じカフェがここまで変わる｜撮影→編集の全工程」</div><div class="ce" style="color:var(--s4);">「保護猫の日常をシネマティックに編集してみた」</div></div></div>
+
+<div class="cc" style="border-left-color:var(--s3);"><div class="ctp"><div class="ctl"><div class="cbd" style="background:var(--s3);">D</div><div class="cn">リールの伸ばし方</div></div><div class="ctg"><span style="background:var(--bg);color:var(--text3);">隔週1本</span><span style="background:var(--s3bg);color:var(--s3);">SNS伸ばしたい女子向け</span></div></div><div class="cby"><div class="cdsc">リール構成、最初の1秒、保存されるリールの共通点。自分のアカウント成長も公開。3ヶ月目から追加。</div></div></div>
+
+<div class="cc" style="border-left-color:var(--s5);"><div class="ctp"><div class="ctl"><div class="cbd" style="background:var(--s5);">E</div><div class="cn">上達記録＆裏側</div></div><div class="ctg"><span style="background:var(--bg);color:var(--text3);">月2〜3本</span><span style="background:var(--s5bg);color:var(--s5);">ファン化装置</span></div></div><div class="cby"><div class="cdsc">上達過程、失敗談、機材紹介。保護猫・声優系ナレーション・HSP本音トーク。「人」で定着させる核。</div></div></div>
+</div>
+
+<!-- 6. MONETIZE -->
+<div class="sc"><div class="sl" style="color:var(--s6);">Section 06</div><div class="st">フェーズ2｜マネタイズ（4ヶ月目〜）</div><div class="sln" style="background:var(--s6);"></div>
+<div class="ph"><div><div class="pgl">フェーズ目標</div><div class="pg">自社商品で月100万→月200万超</div></div><div class="pp" style="background:var(--s6bg);color:var(--s6);">4ヶ月目〜</div></div>
+
+<div class="lbl">商品階段構造</div>
+<div class="sr">
+<div class="ss"><div class="ssh" style="background:var(--s4);">フロントエンド</div><div class="ssb"><div class="ssp">2,980〜9,800円</div><div class="sss">noteで題材別に販売</div><div class="ssi">単品：2,980〜3,980円</div><div class="ssi">セット：7,980〜9,800円</div><div class="ssi">サブスク：月980〜1,980円</div></div></div>
+<div class="ss"><div class="ssh" style="background:var(--s1);">ミドルエンド ×2本</div><div class="ssb"><div class="ssp">49,800円</div><div class="sss">動画教材＋テンプレ＋1ヶ月質問対応</div><div class="ssi">① 動画編集完全パッケージ</div><div class="ssi">② SNS運用教材パッケージ</div></div></div>
+<div class="ss"><div class="ssh" style="background:var(--dark);">バックエンド</div><div class="ssb"><div class="ssp">30万〜98万円</div><div class="sss">個別コンサル＆教材パッケージ</div><div class="ssi">3ヶ月：30万円</div><div class="ssi">半年：59.8万円</div><div class="ssi">1年：98万円</div></div></div>
+</div>
+
+<div class="lbl">自社商品の詳細</div>
+<div class="pg2">
+<div class="pc"><div class="pch" style="background:var(--s4);">note単品（フロント）</div><div class="pcb"><div class="pr"><span>価格</span><span class="pv">2,980〜3,980円/本</span></div><div class="pr"><span>題材例</span><span class="pv">撮り方 / CapCut術 / リール構成</span></div><div class="pr"><span>目的</span><span class="pv">信頼構築→ミドルへの導線</span></div><div class="pr"><span>販売開始</span><span class="pv">4ヶ月目〜</span></div></div></div>
+<div class="pc"><div class="pch" style="background:var(--s4);">noteセット＆サブスク</div><div class="pcb"><div class="pr"><span>セット</span><span class="pv">7,980〜9,800円</span></div><div class="pr"><span>サブスク</span><span class="pv">月980〜1,980円</span></div><div class="pr"><span>更新</span><span class="pv">月1〜2本追加</span></div><div class="pr"><span>目的</span><span class="pv">継続課金＋ミドルへ誘導</span></div></div></div>
+</div>
+<div class="pg2">
+<div class="pc"><div class="pch" style="background:var(--s1);">動画編集完全パッケージ</div><div class="pcb"><div class="pr"><span>価格</span><span class="pv">49,800円</span></div><div class="pr"><span>ターゲット</span><span class="pv">層1・層2</span></div><div class="pr"><span>内容</span><span class="pv">動画教材＋CapCutテンプレ集</span></div><div class="pr"><span>サポート</span><span class="pv">1ヶ月質問対応つき</span></div><div class="pr"><span>販売開始</span><span class="pv">6ヶ月目〜</span></div></div></div>
+<div class="pc"><div class="pch" style="background:var(--s1);">SNS運用教材パッケージ</div><div class="pcb"><div class="pr"><span>価格</span><span class="pv">49,800円</span></div><div class="pr"><span>ターゲット</span><span class="pv">層3</span></div><div class="pr"><span>内容</span><span class="pv">リール構成＋伸ばし方＋マネタイズ設計</span></div><div class="pr"><span>サポート</span><span class="pv">1ヶ月質問対応つき</span></div><div class="pr"><span>販売開始</span><span class="pv">8ヶ月目〜</span></div></div></div>
+</div>
+
+<div class="mc"><div class="mh" style="background:var(--dark);"><div class="mn">個別コンサル＆教材パッケージ</div><div class="mp">10ヶ月目〜</div></div><div class="mb">
+<div class="mi" style="color:var(--dark);">3ヶ月コース：30万円</div><div class="md">月2〜3回Zoom＋教材一式＋動画添削＋チャットサポート。</div>
+<div class="mi" style="color:var(--dark);">半年コース：59.8万円</div><div class="md">上記＋自社商品設計サポート＋販売導線構築。</div>
+<div class="mi" style="color:var(--dark);">1年コース：98万円</div><div class="md">上記＋事業設計まで全行程を伴走。月3〜5名限定。</div>
+</div></div>
+
+<!-- REVENUE SIMULATION -->
+<div class="lbl">月収推移グラフ（12ヶ月）</div>
+<div class="cd" style="padding:28px 30px;">
+<div style="display:flex;align-items:flex-end;gap:6px;height:260px;padding-bottom:36px;border-bottom:2px solid var(--border);position:relative;">
+<!-- Y axis labels -->
+<div style="position:absolute;left:-4px;bottom:36px;top:0;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--text3);font-weight:600;">
+<span>350万</span><span>280万</span><span>210万</span><span>140万</span><span>70万</span><span>0</span>
+</div>
+<!-- Grid lines -->
+<div style="position:absolute;left:44px;right:0;bottom:36px;top:0;">
+<div style="position:absolute;top:0;left:0;right:0;border-top:1px dashed #E8E5E0;"></div>
+<div style="position:absolute;top:20%;left:0;right:0;border-top:1px dashed #E8E5E0;"></div>
+<div style="position:absolute;top:40%;left:0;right:0;border-top:1px dashed #E8E5E0;"></div>
+<div style="position:absolute;top:60%;left:0;right:0;border-top:1px dashed #E8E5E0;"></div>
+<div style="position:absolute;top:80%;left:0;right:0;border-top:1px dashed #E8E5E0;"></div>
+</div>
+<!-- Bars -->
+<div style="display:flex;align-items:flex-end;gap:6px;flex:1;margin-left:48px;height:100%;">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--text3);margin-bottom:4px;">0</div>
+<div style="width:100%;max-width:40px;height:1%;background:var(--border);border-radius:4px 4px 0 0;min-height:2px;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">1月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--text3);margin-bottom:4px;">0</div>
+<div style="width:100%;max-width:40px;height:1%;background:var(--border);border-radius:4px 4px 0 0;min-height:2px;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">2月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--text3);margin-bottom:4px;">3万</div>
+<div style="width:100%;max-width:40px;height:1.3%;background:var(--s6);border-radius:4px 4px 0 0;min-height:4px;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">3月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--s6);margin-bottom:4px;">13万</div>
+<div style="width:100%;max-width:40px;height:3.7%;background:var(--s6);border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">4月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--s4);margin-bottom:4px;">50万</div>
+<div style="width:100%;max-width:40px;height:14.3%;background:var(--s4);border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">5月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--s1);margin-bottom:4px;">120万</div>
+<div style="width:100%;max-width:40px;height:34.3%;background:var(--s1);border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">6月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--s1);margin-bottom:4px;">155万</div>
+<div style="width:100%;max-width:40px;height:44.3%;background:var(--s1);border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">7月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--s2);margin-bottom:4px;">185万</div>
+<div style="width:100%;max-width:40px;height:52.9%;background:var(--s2);border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">8月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--s2);margin-bottom:4px;">220万</div>
+<div style="width:100%;max-width:40px;height:62.9%;background:var(--s2);border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">9月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--s3);margin-bottom:4px;">260万</div>
+<div style="width:100%;max-width:40px;height:74.3%;background:var(--s3);border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">10月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:700;color:var(--s3);margin-bottom:4px;">290万</div>
+<div style="width:100%;max-width:40px;height:82.9%;background:var(--s3);border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;color:var(--text3);margin-top:8px;">11月</div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+<div style="font-size:10px;font-weight:800;color:var(--dark);margin-bottom:4px;">323万</div>
+<div style="width:100%;max-width:40px;height:92.3%;background:linear-gradient(to top,var(--s1),var(--dark));border-radius:4px 4px 0 0;"></div>
+<div style="font-size:10px;font-weight:700;color:var(--dark);margin-top:8px;">12月</div></div>
+</div>
+</div>
+<div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;">
+<span style="font-size:12px;color:var(--text3);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--s6);margin-right:4px;vertical-align:middle;"></span>構築期（0〜3ヶ月）</span>
+<span style="font-size:12px;color:var(--text3);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--s4);margin-right:4px;vertical-align:middle;"></span>note開始（4〜5ヶ月）</span>
+<span style="font-size:12px;color:var(--text3);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--s1);margin-right:4px;vertical-align:middle;"></span>パッケージ開始（6〜7ヶ月）</span>
+<span style="font-size:12px;color:var(--text3);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--s2);margin-right:4px;vertical-align:middle;"></span>ミドル2本柱（8〜9ヶ月）</span>
+<span style="font-size:12px;color:var(--text3);"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--s3);margin-right:4px;vertical-align:middle;"></span>コンサル開始（10〜12ヶ月）</span>
+</div>
+</div>
+
+<!-- ANNUAL SUMMARY -->
+<div class="lbl" style="margin-top:28px;">年間収益サマリー</div>
+<div class="fm"><div class="fml" style="color:var(--s4);">12ヶ月間の累計収益</div>
+<div style="display:flex;gap:20px;flex-wrap:wrap;position:relative;z-index:1;">
+<div style="flex:1;min-width:180px;background:rgba(255,255,255,.06);border-radius:14px;padding:22px 24px;border:1px solid rgba(255,255,255,.08);">
+<div style="font-size:12px;color:rgba(255,255,255,.4);letter-spacing:1px;margin-bottom:8px;">年間売上（累計）</div>
+<div style="font-size:34px;font-weight:900;color:#FFF;line-height:1.2;">約1,619万円</div>
+<div style="font-size:13px;color:rgba(255,255,255,.45);margin-top:6px;">利益率90%以上（デジタル商品）</div>
+</div>
+<div style="flex:1;min-width:180px;background:rgba(255,255,255,.06);border-radius:14px;padding:22px 24px;border:1px solid rgba(255,255,255,.08);">
+<div style="font-size:12px;color:rgba(255,255,255,.4);letter-spacing:1px;margin-bottom:8px;">12ヶ月目の月収</div>
+<div style="font-size:34px;font-weight:900;color:var(--s4);line-height:1.2;">約322.5万円</div>
+<div style="font-size:13px;color:rgba(255,255,255,.45);margin-top:6px;">年収換算 約3,870万円ペース</div>
+</div>
+</div>
+<div style="margin-top:20px;position:relative;z-index:1;">
+<div style="font-size:13px;color:rgba(255,255,255,.35);letter-spacing:1px;margin-bottom:12px;">四半期ごとの推移</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+<div style="flex:1;min-width:120px;text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:10px;">
+<div style="font-size:11px;color:rgba(255,255,255,.35);">Q1（1〜3ヶ月）</div>
+<div style="font-size:20px;font-weight:800;color:rgba(255,255,255,.55);margin:6px 0;">約6万円</div>
+<div style="font-size:11px;color:rgba(255,255,255,.3);">アフィリのみ</div>
+</div>
+<div style="flex:1;min-width:120px;text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:10px;">
+<div style="font-size:11px;color:rgba(255,255,255,.35);">Q2（4〜6ヶ月）</div>
+<div style="font-size:20px;font-weight:800;color:var(--s4);margin:6px 0;">約183万円</div>
+<div style="font-size:11px;color:rgba(255,255,255,.3);">note＋パッケージ開始</div>
+</div>
+<div style="flex:1;min-width:120px;text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:10px;">
+<div style="font-size:11px;color:rgba(255,255,255,.35);">Q3（7〜9ヶ月）</div>
+<div style="font-size:20px;font-weight:800;color:var(--s2);margin:6px 0;">約560万円</div>
+<div style="font-size:11px;color:rgba(255,255,255,.3);">ミドル2本柱確立</div>
+</div>
+<div style="flex:1;min-width:120px;text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:10px;">
+<div style="font-size:11px;color:rgba(255,255,255,.35);">Q4（10〜12ヶ月）</div>
+<div style="font-size:20px;font-weight:800;color:var(--s3);margin:6px 0;">約873万円</div>
+<div style="font-size:11px;color:rgba(255,255,255,.3);">コンサル開始・全商品稼働</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- REVENUE BREAKDOWN BY SOURCE -->
+<div class="lbl" style="margin-top:28px;">収益源別の年間構成</div>
+<div class="cd" style="padding:24px 30px;">
+<div style="margin-bottom:20px;">
+<!-- note系 -->
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+<div style="width:100px;font-size:13px;font-weight:600;color:var(--text2);">note系</div>
+<div style="flex:1;height:28px;background:var(--bg);border-radius:6px;overflow:hidden;position:relative;">
+<div style="width:15.8%;height:100%;background:var(--s4);border-radius:6px;"></div>
+</div>
+<div style="width:80px;text-align:right;font-size:14px;font-weight:700;color:var(--dark);">約256万</div>
+</div>
+<!-- パッケージ -->
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+<div style="width:100px;font-size:13px;font-weight:600;color:var(--text2);">パッケージ</div>
+<div style="flex:1;height:28px;background:var(--bg);border-radius:6px;overflow:hidden;position:relative;">
+<div style="width:62%;height:100%;background:var(--s1);border-radius:6px;"></div>
+</div>
+<div style="width:80px;text-align:right;font-size:14px;font-weight:700;color:var(--dark);">約1,003万</div>
+</div>
+<!-- コンサル -->
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+<div style="width:100px;font-size:13px;font-weight:600;color:var(--text2);">コンサル</div>
+<div style="flex:1;height:28px;background:var(--bg);border-radius:6px;overflow:hidden;position:relative;">
+<div style="width:5.6%;height:100%;background:var(--dark);border-radius:6px;"></div>
+</div>
+<div style="width:80px;text-align:right;font-size:14px;font-weight:700;color:var(--dark);">約90万</div>
+</div>
+<!-- PR案件 -->
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+<div style="width:100px;font-size:13px;font-weight:600;color:var(--text2);">PR案件</div>
+<div style="flex:1;height:28px;background:var(--bg);border-radius:6px;overflow:hidden;position:relative;">
+<div style="width:13.5%;height:100%;background:var(--s2);border-radius:6px;"></div>
+</div>
+<div style="width:80px;text-align:right;font-size:14px;font-weight:700;color:var(--dark);">約218万</div>
+</div>
+<!-- アフィリ -->
+<div style="display:flex;align-items:center;gap:12px;">
+<div style="width:100px;font-size:13px;font-weight:600;color:var(--text2);">アフィリ</div>
+<div style="flex:1;height:28px;background:var(--bg);border-radius:6px;overflow:hidden;position:relative;">
+<div style="width:3.2%;height:100%;background:var(--s6);border-radius:6px;"></div>
+</div>
+<div style="width:80px;text-align:right;font-size:14px;font-weight:700;color:var(--dark);">約52万</div>
+</div>
+</div>
+<div style="font-size:13px;color:var(--text3);padding-top:12px;border-top:1px solid var(--border);">※パッケージ（49,800円×2本柱）が全収益の約62%を占める。自社商品が収益の中核であり、PR・アフィリは補助的位置づけ。</div>
+</div>
+
+<div class="lbl" style="margin-top:28px;">月別収益シミュレーション（詳細）</div>
+<table>
+<tr><th style="background:var(--s6);" colspan="2">4ヶ月目｜フォロワー12,000〜18,000人</th></tr>
+<tr><td>note単品（30人×3,480円）</td><td class="nm">約10.4万円</td></tr>
+<tr><td>機材アフィリエイト</td><td class="nm">約2〜3万円</td></tr>
+<tr><td style="font-weight:700;">月収合計</td><td class="tt">約12〜13万円</td></tr>
+</table>
+
+<table>
+<tr><th style="background:var(--s1);" colspan="2">6ヶ月目｜フォロワー20,000〜28,000人</th></tr>
+<tr><td>note単品＋セット（50人×平均3,500円）</td><td class="nm">約17.5万円</td></tr>
+<tr><td>noteサブスク（50人×1,480円）</td><td class="nm">約7.4万円</td></tr>
+<tr><td>動画編集パッケージ49,800円（15人）</td><td class="nm">約74.7万円</td></tr>
+<tr><td>PR案件（月2件×7.5万円）</td><td class="nm">約15万円</td></tr>
+<tr><td>機材アフィリエイト</td><td class="nm">約5万円</td></tr>
+<tr><td style="font-weight:700;">月収合計</td><td class="rv">約119.6万円</td></tr>
+</table>
+
+<table>
+<tr><th style="background:var(--s3);" colspan="2">9ヶ月目｜フォロワー35,000〜45,000人</th></tr>
+<tr><td>note（60人×平均3,500円＋サブスク80人×1,480円）</td><td class="nm">約32.8万円</td></tr>
+<tr><td>動画編集パッケージ49,800円（20人）</td><td class="nm">約99.6万円</td></tr>
+<tr><td>SNS運用パッケージ49,800円（10人）</td><td class="nm">約49.8万円</td></tr>
+<tr><td>PR案件（月3件×10万円）</td><td class="nm">約30万円</td></tr>
+<tr><td>機材アフィリエイト</td><td class="nm">約8万円</td></tr>
+<tr><td style="font-weight:700;">月収合計</td><td class="rv">約220.2万円</td></tr>
+</table>
+
+<table>
+<tr><th style="background:var(--dark);" colspan="2">12ヶ月目｜フォロワー50,000人〜</th></tr>
+<tr><td>note（80人×平均3,500円＋サブスク120人×1,480円）</td><td class="nm">約45.8万円</td></tr>
+<tr><td>動画編集パッケージ49,800円（25人）</td><td class="nm">約124.5万円</td></tr>
+<tr><td>SNS運用パッケージ49,800円（15人）</td><td class="nm">約74.7万円</td></tr>
+<tr><td>コンサル3ヶ月30万（3名稼働＝月10万×3）</td><td class="nm">約30万円</td></tr>
+<tr><td>PR案件（月3件×12.5万円）</td><td class="nm">約37.5万円</td></tr>
+<tr><td>機材アフィリエイト</td><td class="nm">約10万円</td></tr>
+<tr><td style="font-weight:700;">月収合計</td><td class="rv">約322.5万円</td></tr>
+</table>
+
+<div class="nb">※note・パッケージはフォロワーの1%前後が購入する想定（フォロワー2万人で月15人が49,800円を購入＝CVR 0.075%/投稿あたり）。コンサルは10ヶ月目から3名同時稼働。PR案件は6ヶ月目から。全商品の利益率は90%以上（デジタル商品のため原価ほぼゼロ）。</div>
+
+<div class="lbl">その他の収益源</div>
+<div class="mc"><div class="mh" style="background:var(--s6);"><div class="mn">アフィリエイト</div><div class="mp">全期間</div></div><div class="mb">
+<div class="mi" style="color:var(--s6);">Vlogカメラ（DJI / Sony / Canon）</div><div class="md">Amazon紹介料率2〜8%。3万円のカメラ1台で600〜2,400円。</div>
+<div class="mi" style="color:var(--s6);">三脚・ジンバル・照明・マイク</div><div class="md">5,000〜15,000円帯。セットで紹介して購入率アップ。</div>
+<div class="mi" style="color:var(--s6);">韓国コスメ・カフェ関連</div><div class="md">Vlog素材として自然に登場。楽天・Qoo10アフィリと相性◎。</div>
+</div></div>
+
+<div class="mc"><div class="mh" style="background:var(--s1);"><div class="mn">PR案件</div><div class="mp">6ヶ月目〜</div></div><div class="mb">
+<div class="mi" style="color:var(--s1);">カメラメーカー・映像機材メーカー</div><div class="md">「女の子向けVlog機材」の明確なポジション。フォロワー5万人で1投稿10〜15万円。</div>
+<div class="mi" style="color:var(--s1);">SNS運用コンサル（フェーズ2の事業展開）</div><div class="md">教材＋マネタイズ設計までをパッケージ化。自身の実績が最大の営業ツール。</div>
+</div></div>
+</div>
+
+<!-- 7. RISK -->
+<div class="sc"><div class="sl" style="color:var(--s7);">Section 07</div><div class="st">リスクと対策</div><div class="sln" style="background:var(--s7);"></div>
+<div class="rc"><div class="rt"><span style="color:var(--warn);">⚠</span>動画編集系は競合が強い</div><div class="rdsc">YouTube・Instagram・TikTokすべてに大量の編集系アカウントが存在。ただし韓国には「編集テクニック解説」特化アカウントがほぼ存在しないことが調査で判明。</div><div class="rsl" style="color:var(--s3);">「動画編集アカウント」として戦わない。韓国のおしゃれ映像を「分析・解体する」唯一のポジションを取る。韓国人すらやっていないことを日本人がやる構造。＋「女の子向け×CapCut」で既存競合と完全に別ターゲット。</div></div>
+<div class="rc"><div class="rt"><span style="color:var(--warn);">⚠</span>編集スキルが「教えるレベル」に達していない</div><div class="rdsc">現時点では初心者レベル。</div><div class="rsl" style="color:var(--s3);">「一緒にやってみよう」のスタンスなので初心者であること自体がポジション。スキルが上がるにつれ商品の難易度も自然に上がる。</div></div>
+<div class="rc"><div class="rt"><span style="color:var(--warn);">⚠</span>韓国トレンドへの依存</div><div class="rdsc">韓国のトレンドが変わるとコンテンツ枯渇リスク。</div><div class="rsl" style="color:var(--s3);">撮り方・ビフォーアフター・リールの伸ばし方は韓国に依存しない。韓国は「入口」であって「全体」ではない。</div></div>
+<div class="rc"><div class="rt"><span style="color:var(--warn);">⚠</span>高単価商品の販売不安</div><div class="rdsc">49,800円のパッケージやコンサル30万〜98万円の成約率。</div><div class="rsl" style="color:var(--s3);">noteバラ売りで信頼構築→ミドルへ階段。コンサルはストーリーズ募集→無料相談→成約の導線。自身のアカウント成長実績が最大の信頼材料。</div></div>
+<div class="rc"><div class="rt"><span style="color:var(--warn);">⚠</span>映像分析・言語化スキルが未知数</div><div class="rdsc">「韓国映像の分析→言語化」は新しい試みで経験がない。</div><div class="rsl" style="color:var(--s3);">「等身大感」がそのまま武器になる。最初は「分析してみた→こうだと思う→やってみよう」のスタンスでOK。分析力はアウトプットを続けるうちに自然に鍛えられる。初期の粗い分析→成長後の鋭い分析、この変化自体がコンテンツになる。</div></div>
+</div>
+
+<!-- TIMELINE -->
+<div class="tl"><div class="tlt" style="color:var(--s4);">ロードマップ全体フロー</div>
+<div class="tls"><div class="tlm">0〜3ヶ月</div><div class="tld" style="background:var(--s1);"></div><div class="tlc"><div class="tlst">爆速構築期｜目標1万人</div><div class="tlsd">週3〜4本で韓国映像解体・撮り方・ビフォーアフターを量産。韓国Vloggerの映像分析を軸にバズの型を見つけて再現。声＋保護猫で人としての認知も同時構築。機材アフィリで月2〜3万円。</div></div></div>
+<div class="tls"><div class="tlm">4〜6ヶ月</div><div class="tld" style="background:var(--s4);"></div><div class="tlc"><div class="tlst">note販売＋パッケージリリース｜目標2万人</div><div class="tlsd">note単品→セット→サブスクを順次開始。6ヶ月目に動画編集パッケージ49,800円リリース。PR案件もスタート。月収100〜120万円。</div></div></div>
+<div class="tls"><div class="tlm">7〜9ヶ月</div><div class="tld" style="background:var(--s1);"></div><div class="tlc"><div class="tlst">ミドル2本柱確立｜目標3.5〜4.5万人</div><div class="tlsd">SNS運用パッケージ49,800円も追加。ミドル2本×月計30人で約150万円。note＋PR＋アフィリで月収220万円。</div></div></div>
+<div class="tls"><div class="tlm">10〜12ヶ月</div><div class="tld" style="background:var(--s3);"></div><div class="tlc"><div class="tlst">バックエンド＆事業展開｜目標5万人〜</div><div class="tlsd">個別コンサル開始（3ヶ月30万/半年59.8万/1年98万）。3名同時稼働で月30万。全商品フル稼働で月収320万円超。SNS運用コンサルとして教材＋マネタイズまでパッケージ化。</div></div></div>
+</div>
+
+<!-- 8. FUTURE: RECIPE ACCOUNT -->
+<div class="sc"><div class="sl" style="color:var(--s6);">Section 08</div><div class="st">将来構想｜韓国レシピ別アカウント</div><div class="sln" style="background:var(--s6);"></div>
+<div class="cd"><div class="cb"><div class="cl" style="color:var(--s6);">ステータス：保留（①が軌道に乗ってから検討）</div><div class="cx">韓国レシピ特化の完全別アカウントとして検討中。TOPIK6級で韓国人しか見ないレシピサイトやYouTubeから、日本人が知らない家庭料理を発掘して紹介する方向。ただし料理系は「味・見た目・再現性」が全てであり、料理スキルと撮影力が前提。①の動画編集アカウントで培った映像分析力・撮影力をそのまま転用できるため、①が安定した3ヶ月目以降に本格検討。同時立ち上げはリソース的に非推奨。</div></div></div>
+</div>
+
+</div>
+</body>
+</html>
